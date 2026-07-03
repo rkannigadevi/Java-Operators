@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Operators Interactive Virtual Lab</title>
+  <meta name="description" content="An interactive e-learning platform to master Java Operators. Learn arithmetic, unary, relational, logical, bitwise, shift, and ternary operators with live simulations, a step-by-step expression parser, and practice quizzes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Animation -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="java-mug">
+        <svg viewBox="0 0 100 100" width="80" height="80">
+          <path d="M30 40c0-10 10-15 20-15s20 5 20 15v25c0 10-10 15-20 15S30 75 30 65V40z" fill="none" stroke="var(--primary)" stroke-width="4"/>
+          <path d="M70 45c5 0 10 5 10 10s-5 10-10 10" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 80h50" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 20c-1-5 2-8 4-10M50 20c-1-6 3-10 5-12M58 20c-1-4 1-7 3-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" class="steam"/>
+        </svg>
+      </div>
+      <h3>Initializing Virtual Lab...</h3>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg viewBox="0 0 100 100" class="logo-svg">
+            <path d="M35 55c0-15 15-20 20-30 0 0-5 20 5 30 10 10 20 15 20 25S65 95 50 95 30 90 35 55z" fill="var(--primary)" opacity="0.8"/>
+            <path d="M42 65c0-10 10-15 15-22 0 0-3 15 3 22 8 8 15 12 15 19S65 92 54 92 38 88 42 65z" fill="var(--accent)"/>
+          </svg>
+          <h2>Java<span> Operators</span> <span><h6>Dr.R.Kanniga Devi</h6></span></h2>
+        </div>
+        <button class="mobile-close-btn" id="mobileCloseBtn">&times;</button>
+      </div>
+
+      <!-- Overall Learning Progress -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Overall Progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill" style="width: 0%;"></div>
+        </div>
+        <p class="progress-subtitle"><span id="completedSectionsCount">0</span> of 13 Topics Completed</p>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#intro" class="nav-link active" data-section="intro">
+          <span class="nav-icon">💡</span> Introduction
+        </a>
+        <div class="nav-group-title">Operators Core</div>
+        <a href="#arithmetic" class="nav-link" data-section="arithmetic">
+          <span class="nav-icon">➕</span> Arithmetic
+        </a>
+        <a href="#unary" class="nav-link" data-section="unary">
+          <span class="nav-icon">🆙</span> Unary
+        </a>
+        <a href="#assignment" class="nav-link" data-section="assignment">
+          <span class="nav-icon">💾</span> Assignment
+        </a>
+        <a href="#relational" class="nav-link" data-section="relational">
+          <span class="nav-icon">⚖️</span> Relational
+        </a>
+        <a href="#logical" class="nav-link" data-section="logical">
+          <span class="nav-icon">🔌</span> Logical
+        </a>
+        <a href="#bitwise" class="nav-link" data-section="bitwise">
+          <span class="nav-icon">🔢</span> Bitwise
+        </a>
+        <a href="#shift" class="nav-link" data-section="shift">
+          <span class="nav-icon">↔️</span> Shift
+        </a>
+        <a href="#ternary" class="nav-link" data-section="ternary">
+          <span class="nav-icon">❓</span> Ternary
+        </a>
+        <div class="nav-group-title">Advanced & Assessment</div>
+        <a href="#precedence" class="nav-link" data-section="precedence">
+          <span class="nav-icon">📐</span> Precedence & Eval
+        </a>
+        <a href="#comparisons" class="nav-link" data-section="comparisons">
+          <span class="nav-icon">📊</span> Operator Comparisons
+        </a>
+        <a href="#practice" class="nav-link" data-section="practice">
+          <span class="nav-icon">📝</span> Practice Lab
+        </a>
+        <a href="#quiz" class="nav-link" data-section="quiz">
+          <span class="nav-icon">🏆</span> Final Quiz
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggleBtn" class="theme-toggle-btn">
+          <span class="dark-icon">☀️ Light Mode</span>
+          <span class="light-icon">🌙 Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top navbar for mobile and toggling -->
+      <header class="top-nav">
+        <button class="menu-hamburger" id="menuHamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="top-title" id="currentSectionTitle">Java Operators Virtual Lab</div>
+        <div class="quick-status">
+          <span class="status-indicator"></span> Sandbox Active
+        </div>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section id="hero" class="hero-section">
+        <div class="hero-container">
+          <div class="hero-info">
+            <span class="hero-tag">Interactive E-Learning Sandbox</span>
+            <h1>Learn Java Operators <span class="text-gradient">Interactively</span></h1>
+            <p>Understand every Java operator through simple explanations, real-life analogies, interactive input fields, and live visual simulations. Run code dynamically offline.</p>
+            <div class="hero-actions">
+              <a href="#intro" class="btn btn-primary btn-glow">Start Learning Now</a>
+              <a href="#quiz" class="btn btn-secondary">Take Final Quiz</a>
+            </div>
+          </div>
+          <div class="hero-graphic">
+            <div class="floating-container">
+              <div class="java-glow-logo">
+                <svg viewBox="0 0 120 120" width="160" height="160">
+                  <path d="M40 75c0-15 18-20 25-35 0 0-8 23 8 32 12 12 25 18 25 30S80 118 60 118 35 112 40 75z" fill="var(--primary)" opacity="0.9"/>
+                  <path d="M50 85c0-10 12-16 18-25 0 0-4 17 4 25 9 9 18 13 18 21s-18 8-28 8-20-4-12-29z" fill="var(--accent)"/>
+                  <ellipse cx="65" cy="115" rx="35" ry="5" fill="rgba(0, 0, 0, 0.4)"/>
+                </svg>
+              </div>
+              <div class="floating-bubble code-bubble">
+                <code>a + b = 25</code>
+              </div>
+              <div class="floating-bubble logic-bubble">
+                <code>A && B</code>
+              </div>
+              <div class="floating-bubble binary-bubble">
+                <code>12 << 2</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTRODUCTION SECTION -->
+      <section id="intro" class="content-section">
+        <div class="section-card header-card">
+          <h2>💡 Introduction to Java Operators</h2>
+          <p class="section-subtitle">The building blocks of Java logic and mathematical expressions.</p>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass">
+            <h3>What is an Operator?</h3>
+            <p>In Java, an <strong>operator</strong> is a special symbol that tells the compiler to perform specific mathematical, relational, or logical manipulations on one or more variables (called <strong>operands</strong>).</p>
+            <div class="formula-box">
+              <span class="operand">operand1</span>
+              <span class="operator-symbol">[operator]</span>
+              <span class="operand">operand2</span>
+            </div>
+            <p>For example, in the expression <code>int result = 5 + 3;</code>, the symbol <code>+</code> is the operator, while <code>5</code> and <code>3</code> are the operands.</p>
+          </div>
+
+          <div class="card glass">
+            <h3>Types of Java Operators</h3>
+            <p>Java supports several types of operators, grouped by the type of operations they perform:</p>
+            <ul class="styled-list">
+              <li><strong>Arithmetic:</strong> Mathematical equations (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>).</li>
+              <li><strong>Unary:</strong> Working with a single operand (<code>++</code>, <code>--</code>, <code>!</code>).</li>
+              <li><strong>Assignment:</strong> Storing values in variables (<code>=</code>, <code>+=</code>, <code>-=</code>).</li>
+              <li><strong>Relational:</strong> Comparing values (<code>></code>, <code><</code>, <code>==</code>, <code>!=</code>).</li>
+              <li><strong>Logical:</strong> Evaluating boolean conditions (<code>&&</code>, <code>||</code>, <code>!</code>).</li>
+              <li><strong>Bitwise &amp; Shift:</strong> Manipulating individual bits of data.</li>
+              <li><strong>Ternary:</strong> Inline shorthand for if-else condition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Ready to begin?</h4>
+              <p>Explore each section in detail. Interact with simulators to unlock overall completion.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="intro">Mark Introduction Read</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARITHMETIC OPERATORS -->
+      <section id="arithmetic" class="content-section">
+        <div class="section-card header-card">
+          <h2>➕ Arithmetic Operators</h2>
+          <p class="section-subtitle">Perform basic mathematical operations in Java programs.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <!-- Left side: details -->
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Arithmetic operators are used in mathematical expressions in the exact same way they are used in algebra. They perform operations such as addition, subtraction, multiplication, and division on numerical values.</p>
+
+            <div class="analogy-box">
+              <h4>🛒 Real-Life Analogy</h4>
+              <p><strong>Buying fruits:</strong> Calculating the total price of apples and oranges (Addition), calculating change received back from a shopkeeper (Subtraction), and splitting the bill evenly among friends (Division).</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>int sum = valA + valB;</code>
+              <code>double ratio = total / count;</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card" title="Addition"><span>+</span><small>Addition</small></div>
+              <div class="symbol-card" title="Subtraction"><span>-</span><small>Subtraction</small></div>
+              <div class="symbol-card" title="Multiplication"><span>*</span><small>Multiplication</small></div>
+              <div class="symbol-card" title="Division"><span>/</span><small>Division</small></div>
+              <div class="symbol-card" title="Modulus"><span>%</span><small>Modulus (Remainder)</small></div>
+            </div>
+          </div>
+
+          <!-- Right side: Simulator -->
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Arithmetic Simulator</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="arithmeticA">First Number (A)</label>
+                    <input type="number" id="arithmeticA" value="15" step="any">
+                  </div>
+                  <div class="input-group">
+                    <label for="arithmeticB">Second Number (B)</label>
+                    <input type="number" id="arithmeticB" value="4" step="any">
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-op="+" onclick="runArithmetic('+')">Add (+)</button>
+                  <button class="btn-op" data-op="-" onclick="runArithmetic('-')">Subtract (-)</button>
+                  <button class="btn-op" data-op="*" onclick="runArithmetic('*')">Multiply (*)</button>
+                  <button class="btn-op" data-op="/" onclick="runArithmetic('/')">Divide (/)</button>
+                  <button class="btn-op" data-op="%" onclick="runArithmetic('%')">Modulus (%)</button>
+                </div>
+
+                <!-- Simulation Visual Board -->
+                <div class="sim-visual-board" id="arithmeticVisualBoard">
+                  <div class="visual-op-container">
+                    <div class="number-block source-a" id="visualA">15</div>
+                    <div class="op-symbol-block" id="visualOp">+</div>
+                    <div class="number-block source-b" id="visualB">4</div>
+                    <div class="eq-symbol-block">=</div>
+                    <div class="number-block result-block pop-anim" id="visualResult">19</div>
+                  </div>
+                  <div class="step-working-panel" id="arithmeticSteps">
+                    <strong>Step-by-Step Working:</strong><br>
+                    <span>15 + 4 = 19 (Standard mathematical addition)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Code Snippet & JVM Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> a = <span class="java-number" id="codeArithA">15</span>;
+<span class="java-keyword">int</span> b = <span class="java-number" id="codeArithB">4</span>;
+System.out.println(<span class="java-string">"Result: "</span> + (a <span class="java-operator" id="codeArithOp">+</span> b));</code></pre>
+                <button class="btn-run" onclick="simulateCode('arithmetic')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleArithmetic">
+                <span class="console-prompt">$ java ArithmeticDemo</span>
+                <span class="console-output">Result: 19</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warning, interview questions, summary -->
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Common Pitfalls: Division in Java</div>
+            <p><strong>Integer Division Truncation:</strong> If you divide two integers, the result is ALWAYS an integer (fractions are discarded). For example, <code>15 / 4</code> is <code>3</code>, not <code>3.75</code>. To keep decimal points, make at least one operand a floating-point number, e.g., <code>15.0 / 4</code>.</p>
+            <p class="mt-1"><strong>Division by Zero:</strong> Dividing an integer by zero (e.g. <code>15 / 0</code>) throws an <code>ArithmeticException</code>. However, dividing a double by zero (e.g. <code>15.0 / 0</code>) results in <code>Infinity</code>!</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: What is the difference between <code>/</code> and <code>%</code>?</button>
+                <div class="accordion-content">
+                  <p>The division operator <code>/</code> returns the quotient (how many times one number fits into another). The modulus operator <code>%</code> returns the remainder left over. E.g., <code>13 / 5 = 2</code>, whereas <code>13 % 5 = 3</code>.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-header">Q: Can we apply <code>%</code> (modulus) to floating point numbers in Java?</button>
+                <div class="accordion-content">
+                  <p>Yes, unlike C/C++, Java allows the <code>%</code> operator to be applied to floating-point numbers. For example, <code>7.6 % 2.9</code> is valid and evaluates to approximately <code>1.8</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="arithmetic">Mark Arithmetic Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNARY OPERATORS -->
+      <section id="unary" class="content-section">
+        <div class="section-card header-card">
+          <h2>🆙 Unary Operators</h2>
+          <p class="section-subtitle">Operators that require only one operand to perform operations.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Unary operators perform tasks like incrementing/decrementing a value by one, negating a number, or inverting the value of a boolean expression.</p>
+
+            <div class="analogy-box">
+              <h4>🎮 Real-Life Analogy</h4>
+              <p><strong>Gaming score:</strong> Gaining 1 point (+1) when you collect a coin (Increment), losing a life (-1) when hitting an obstacle (Decrement), or turning a light switch on/off (Logical Negation).</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>int a = ++x;  // Prefix increment</code>
+              <code>int b = x++;  // Postfix increment</code>
+              <code>boolean active = !running; // Negation</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>++</span><small>Increment</small></div>
+              <div class="symbol-card"><span>--</span><small>Decrement</small></div>
+              <div class="symbol-card"><span>+</span><small>Unary Plus</small></div>
+              <div class="symbol-card"><span>-</span><small>Unary Minus</small></div>
+              <div class="symbol-card"><span>!</span><small>Logical NOT</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Unary Simulator (State Monitor)</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="unaryVal">Operand Value (X)</label>
+                    <input type="number" id="unaryVal" value="10">
+                  </div>
+                </div>
+
+                <div class="unary-demo-controls">
+                  <button class="btn-op" onclick="runUnary('post-inc')">X++ (Post-Increment)</button>
+                  <button class="btn-op" onclick="runUnary('pre-inc')">++X (Pre-Increment)</button>
+                  <button class="btn-op" onclick="runUnary('post-dec')">X-- (Post-Decrement)</button>
+                  <button class="btn-op" onclick="runUnary('pre-dec')">--X (Pre-Decrement)</button>
+                  <button class="btn-op" onclick="runUnary('negate')">-X (Negate)</button>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="unary-visual-container">
+                    <div class="memory-slot">
+                      <span class="slot-label">Original Variable (X)</span>
+                      <div class="slot-value" id="unaryOrigVal">10</div>
+                    </div>
+                    <div class="unary-arrow">➡️</div>
+                    <div class="memory-slot highlight">
+                      <span class="slot-label">Returned Expression Value</span>
+                      <div class="slot-value" id="unaryResultVal">10</div>
+                    </div>
+                  </div>
+                  <div class="step-working-panel" id="unarySteps">
+                    <strong>Evaluation Details:</strong><br>
+                    <span>Click one of the execution buttons to test Prefix and Postfix evaluations.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> x = <span class="java-number" id="codeUnaryVal">10</span>;
+System.out.println(<span class="java-string">"Result: "</span> + <span class="java-operator" id="codeUnaryOp">x++</span>);
+System.out.println(<span class="java-string">"Final x: "</span> + x);</code></pre>
+                <button class="btn-run" onclick="simulateCode('unary')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleUnary">
+                <span class="console-prompt">$ java UnaryDemo</span>
+                <span class="console-output">Result: 10<br>Final x: 11</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Prefix vs Postfix Increment Pitfall</div>
+            <p><strong>Prefix (<code>++x</code>):</strong> Increments the value of the variable first, and then evaluates/returns the expression. You get the <em>new</em> value immediately.</p>
+            <p class="mt-1"><strong>Postfix (<code>x++</code>):</strong> Evaluates/returns the expression first using the <em>original</em> value, and then increments the variable in the background. You get the <em>old</em> value in that specific statement.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: What is the output of <code>int x = 5; System.out.println(x++ + ++x);</code>?</button>
+                <div class="accordion-content">
+                  <p>The expression evaluates as:
+                  1. First term <code>x++</code> returns <code>5</code> (and changes <code>x</code> to <code>6</code>).
+                  2. Second term <code>++x</code> increments <code>x</code> to <code>7</code> and returns <code>7</code>.
+                  3. Total = <code>5 + 7 = 12</code>. <code>x</code> ends up as <code>7</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="unary">Mark Unary Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENT OPERATORS -->
+      <section id="assignment" class="content-section">
+        <div class="section-card header-card">
+          <h2>💾 Assignment Operators</h2>
+          <p class="section-subtitle">Store values inside Java variables and modify them efficiently.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Assignment operators are used to assign values to variables. The left-hand side must be a variable, while the right-hand side is an expression. Compound assignments provide a clean shorthand to modify a variable's value based on its current value.</p>
+
+            <div class="analogy-box">
+              <h4>💰 Real-Life Analogy</h4>
+              <p><strong>Updating a bank balance:</strong> When you deposit money, your new balance is your current balance plus the deposit amount (<code>balance += deposit</code>).</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>int a = 10;  // Simple Assignment</code>
+              <code>a += 5;     // Shorthand for a = a + 5;</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>=</span><small>Simple assign</small></div>
+              <div class="symbol-card"><span>+=</span><small>Add assign</small></div>
+              <div class="symbol-card"><span>-=</span><small>Subtract assign</small></div>
+              <div class="symbol-card"><span>*=</span><small>Multiply assign</small></div>
+              <div class="symbol-card"><span>/=</span><small>Divide assign</small></div>
+              <div class="symbol-card"><span>%=</span><small>Modulus assign</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Assignment Simulator</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="assignInit">Initial Value (A)</label>
+                    <input type="number" id="assignInit" value="20">
+                  </div>
+                  <div class="input-group">
+                    <label for="assignVal">Modifier Value (B)</label>
+                    <input type="number" id="assignVal" value="10">
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-assign-op="=" onclick="runAssignment('=')">A = B</button>
+                  <button class="btn-op" data-assign-op="+=" onclick="runAssignment('+=')">A += B</button>
+                  <button class="btn-op" data-assign-op="-=" onclick="runAssignment('-=')">A -= B</button>
+                  <button class="btn-op" data-assign-op="*=" onclick="runAssignment('*=')">A *= B</button>
+                  <button class="btn-op" data-assign-op="/=" onclick="runAssignment('/=')">A /= B</button>
+                  <button class="btn-op" data-assign-op="%=" onclick="runAssignment('%=')">A %= B</button>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="assign-visual-container">
+                    <div class="assign-flow-start" id="assignFlowA">A: 20</div>
+                    <div class="assign-flow-arrow" id="assignArrow">+= 10</div>
+                    <div class="assign-flow-end" id="assignFlowResult">A ends up: 30</div>
+                  </div>
+                  <div class="step-working-panel" id="assignmentSteps">
+                    <strong>Equivalent Math Expression:</strong><br>
+                    <span>A = A + B ➡️ A = 20 + 10 ➡️ 30</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> a = <span class="java-number" id="codeAssignInit">20</span>;
+a <span class="java-operator" id="codeAssignOp">+=</span> <span class="java-number" id="codeAssignVal">10</span>;
+System.out.println(<span class="java-string">"a: "</span> + a);</code></pre>
+                <button class="btn-run" onclick="simulateCode('assignment')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleAssignment">
+                <span class="console-prompt">$ java AssignmentDemo</span>
+                <span class="console-output">a: 30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Compound Assignment Implicit Casting</div>
+            <p>One major hidden feature of compound assignment operators in Java (like <code>+=</code>) is that they automatically perform an <strong>implicit cast</strong>. E.g., <code>short s = 5; s = s + 2;</code> fails to compile because the math operation returns an integer. However, <code>s += 2;</code> compiles perfectly because it translates internally to <code>s = (short)(s + 2);</code>.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: Does <code>a = b</code> return a value in Java?</button>
+                <div class="accordion-content">
+                  <p>Yes, in Java, assignments are expressions that return the assigned value. This allows assignment chaining, such as <code>x = y = z = 100;</code> where all three variables are assigned 100.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="assignment">Mark Assignment Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATIONAL OPERATORS -->
+      <section id="relational" class="content-section">
+        <div class="section-card header-card">
+          <h2>⚖️ Relational Operators</h2>
+          <p class="section-subtitle">Compare two values and decide boolean conditions (true or false).</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Relational operators compare two values (numbers or characters) and determine the relationship between them. The resulting output of a relational expression is always a boolean value: either <code>true</code> or <code>false</code>.</p>
+
+            <div class="analogy-box">
+              <h4>📝 Real-Life Analogy</h4>
+              <p><strong>Checking Exam Marks:</strong> Deciding if a student scored high enough to pass (<code>marks >= passingMarks</code>) or comparing the heights of two students to see if they are equal.</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>boolean check = (score >= 90);</code>
+              <code>boolean match = (input == key);</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>&gt;</span><small>Greater Than</small></div>
+              <div class="symbol-card"><span>&lt;</span><small>Less Than</small></div>
+              <div class="symbol-card"><span>&gt;=</span><small>Greater or Equal</small></div>
+              <div class="symbol-card"><span>&lt;=</span><small>Less or Equal</small></div>
+              <div class="symbol-card"><span>==</span><small>Equal To</small></div>
+              <div class="symbol-card"><span>!=</span><small>Not Equal To</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Relational Simulator</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="relationalA">Number A</label>
+                    <input type="number" id="relationalA" value="25">
+                  </div>
+                  <div class="input-group">
+                    <label for="relationalB">Number B</label>
+                    <input type="number" id="relationalB" value="18">
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-rel-op=">" onclick="runRelational('>')">A &gt; B</button>
+                  <button class="btn-op" data-rel-op="<" onclick="runRelational('<')">A &lt; B</button>
+                  <button class="btn-op" data-rel-op=">=" onclick="runRelational('>=')">A &gt;= B</button>
+                  <button class="btn-op" data-rel-op="<=" onclick="runRelational('<=')">A &lt;= B</button>
+                  <button class="btn-op" data-rel-op="==" onclick="runRelational('==')">A == B</button>
+                  <button class="btn-op" data-rel-op="!=" onclick="runRelational('!=')">A != B</button>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="relational-comparison">
+                    <span class="rel-val" id="relVisualValA">25</span>
+                    <span class="rel-sign-box" id="relVisualSign">&gt;</span>
+                    <span class="rel-val" id="relVisualValB">18</span>
+                  </div>
+                  <div class="rel-badge true-glow" id="relVisualBadge">TRUE</div>
+                  <div class="step-working-panel" id="relationalSteps">
+                    <strong>Logical Statement:</strong><br>
+                    <span>25 is greater than 18. This statement is mathematically true.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> a = <span class="java-number" id="codeRelA">25</span>;
+<span class="java-keyword">int</span> b = <span class="java-number" id="codeRelB">18</span>;
+System.out.println(a <span class="java-operator" id="codeRelOp">&gt;</span> b);</code></pre>
+                <button class="btn-run" onclick="simulateCode('relational')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleRelational">
+                <span class="console-prompt">$ java RelationalDemo</span>
+                <span class="console-output">true</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ The Equals Dilemma: == vs equals()</div>
+            <p><strong>Primitive variables:</strong> <code>==</code> compares values stored in memory (e.g. <code>5 == 5</code> is true).</p>
+            <p class="mt-1"><strong>Object variables:</strong> <code>==</code> compares memory references (addresses), NOT actual values! To check if two strings contain the same characters, you MUST use <code>str1.equals(str2)</code> instead of <code>str1 == str2</code>.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: What is the output of <code>String s1 = "Java"; String s2 = new String("Java"); System.out.println(s1 == s2);</code>?</button>
+                <div class="accordion-content">
+                  <p>It prints <code>false</code>. <code>s1</code> references a string in the string constant pool, while <code>new String("Java")</code> forces a new string object creation in heap memory. They point to different memory addresses, so <code>==</code> evaluates to false.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="relational">Mark Relational Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGICAL OPERATORS -->
+      <section id="logical" class="content-section">
+        <div class="section-card header-card">
+          <h2>🔌 Logical Operators</h2>
+          <p class="section-subtitle">Combine multiple boolean relational conditions together.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Logical operators operate on boolean inputs and produce a boolean output. They allow you to create decision-making structures that require multiple conditions to be met (AND), at least one to be met (OR), or inverting state (NOT).</p>
+
+            <div class="analogy-box">
+              <h4>🎓 Real-Life Analogy</h4>
+              <p><strong>Passing a course:</strong> To pass, a student must score above 50% in exams AND have attendance above 75%. If either is missing, they fail (Logical AND).</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>boolean pass = (grade > 50) && (attendance > 75);</code>
+              <code>boolean discount = (isChild || isSenior);</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>&amp;&amp;</span><small>Logical AND</small></div>
+              <div class="symbol-card"><span>||</span><small>Logical OR</small></div>
+              <div class="symbol-card"><span>!</span><small>Logical NOT</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Logical Gate Simulator &amp; Truth Table</span>
+              </div>
+              <div class="sim-body">
+                <div class="checkbox-row">
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="logicalCondA" onchange="runLogical()">
+                    <span class="switch-slider"></span>
+                    Condition A
+                  </label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="logicalCondB" onchange="runLogical()">
+                    <span class="switch-slider"></span>
+                    Condition B
+                  </label>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="logical-flow-panel">
+                    <div class="gate-wire" id="wireA">A: <span class="wire-val">FALSE</span></div>
+                    <div class="gate-wire" id="wireB">B: <span class="wire-val">FALSE</span></div>
+                    <div class="gate-graphic-box">
+                      <div id="gateName">AND</div>
+                    </div>
+                    <div class="gate-wire" id="wireOut">OUT: <span class="wire-val">FALSE</span></div>
+                  </div>
+
+                  <div class="truth-table-wrapper">
+                    <table class="truth-table" id="truthTable">
+                      <thead>
+                        <tr>
+                          <th>A</th>
+                          <th>B</th>
+                          <th id="tableOpHeader">A &amp;&amp; B</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-row="00" class="current-truth-row"><td>F</td><td>F</td><td>F</td></tr>
+                        <tr data-row="01"><td>F</td><td>T</td><td>F</td></tr>
+                        <tr data-row="10"><td>T</td><td>F</td><td>F</td></tr>
+                        <tr data-row="11"><td>T</td><td>T</td><td>T</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-log-op="&&" onclick="changeLogicalOp('&&')">AND (&&)</button>
+                  <button class="btn-op" data-log-op="||" onclick="changeLogicalOp('||')">OR (||)</button>
+                  <button class="btn-op" data-log-op="!" onclick="changeLogicalOp('!')">NOT (!A)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">boolean</span> a = <span class="java-keyword" id="codeLogA">false</span>;
+<span class="java-keyword">boolean</span> b = <span class="java-keyword" id="codeLogB">false</span>;
+System.out.println(a <span class="java-operator" id="codeLogOp">&amp;&amp;</span> b);</code></pre>
+                <button class="btn-run" onclick="simulateCode('logical')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleLogical">
+                <span class="console-prompt">$ java LogicalDemo</span>
+                <span class="console-output">false</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Short-Circuit Evaluation Pitfall</div>
+            <p>Java logical operators <code>&&</code> and <code>||</code> execute using <strong>short-circuiting</strong> to save time:</p>
+            <p class="mt-1"><strong>For <code>&&</code>:</strong> If the first condition is FALSE, the overall result must be false, so Java skips evaluating the second condition entirely.</p>
+            <p class="mt-1"><strong>For <code>||</code>:</strong> If the first condition is TRUE, the result must be true, so Java skips evaluating the second condition.</p>
+            <p class="mt-1">Be careful: If your second condition contains increments or function calls, they will NOT execute if short-circuited!</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: What is the output of <code>int x = 10; if (x < 5 && ++x > 10) {} System.out.println(x);</code>?</button>
+                <div class="accordion-content">
+                  <p>It prints <code>10</code>. Because <code>x < 5</code> evaluates to <code>false</code>, short-circuit evaluation kicks in for the <code>&&</code> operator. The second expression <code>++x > 10</code> is bypassed completely, so <code>x</code> is never incremented.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="logical">Mark Logical Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BITWISE OPERATORS -->
+      <section id="bitwise" class="content-section">
+        <div class="section-card header-card">
+          <h2>🔢 Bitwise Operators</h2>
+          <p class="section-subtitle">Manipulate integers at the single-bit (binary) level.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Bitwise operators work on the integer primitive types (byte, short, int, long, char). They convert decimal numbers to their binary representation (0s and 1s) and execute operations on matching bits in columns.</p>
+
+            <div class="analogy-box">
+              <h4>🔌 Real-Life Analogy</h4>
+              <p><strong>Electronic Switches:</strong> Imagine an array of light switches. A bitwise operator acts like a master system mapping switches: turning specific lights ON/OFF depending on combinations of switches matching (Bitwise AND/OR).</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>int result = 12 &amp; 10; // Bitwise AND</code>
+              <code>int invert = ~5;     // Bitwise Complement</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>&amp;</span><small>Bitwise AND</small></div>
+              <div class="symbol-card"><span>|</span><small>Bitwise OR</small></div>
+              <div class="symbol-card"><span>^</span><small>Bitwise XOR</small></div>
+              <div class="symbol-card"><span>~</span><small>Bitwise NOT</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Bitwise (Binary Column) Visualizer</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="bitwiseA">Number A (Decimal)</label>
+                    <input type="number" id="bitwiseA" value="12" min="0" max="255">
+                  </div>
+                  <div class="input-group">
+                    <label for="bitwiseB">Number B (Decimal)</label>
+                    <input type="number" id="bitwiseB" value="10" min="0" max="255">
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-bit-op="&" onclick="runBitwise('&')">AND (&amp;)</button>
+                  <button class="btn-op" data-bit-op="|" onclick="runBitwise('|')">OR (|)</button>
+                  <button class="btn-op" data-bit-op="^" onclick="runBitwise('^')">XOR (^)</button>
+                  <button class="btn-op" data-bit-op="~" onclick="runBitwise('~')">NOT (~A)</button>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="binary-column-grid" id="bitwiseBinaryGrid">
+                    <!-- Dynamic bit columns rendered by script -->
+                  </div>
+                  <div class="step-working-panel" id="bitwiseSteps">
+                    <strong>Decimal Outcome:</strong> <span id="bitDecOut">8</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> a = <span class="java-number" id="codeBitA">12</span>;
+<span class="java-keyword">int</span> b = <span class="java-number" id="codeBitB">10</span>;
+System.out.println(a <span class="java-operator" id="codeBitOp">&amp;</span> b);</code></pre>
+                <button class="btn-run" onclick="simulateCode('bitwise')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleBitwise">
+                <span class="console-prompt">$ java BitwiseDemo</span>
+                <span class="console-output">8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Logical vs Bitwise Operator Confusion</div>
+            <p>Do not confuse <code>&amp;&amp;</code> (Logical AND) with <code>&amp;</code> (Bitwise AND).
+            - <code>&amp;&amp;</code> only accepts boolean values and supports short-circuiting.
+            - <code>&amp;</code> works on numbers (performs binary arithmetic) OR boolean values. When used on booleans, it does NOT short-circuit; it forces both sides to evaluate.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: What is the effect of the Bitwise XOR (<code>^</code>) operator?</button>
+                <div class="accordion-content">
+                  <p>XOR returns <code>1</code> if the bits in the column are different, and <code>0</code> if they are the same. A neat trick is that XORing a variable twice with the same value yields the original value (e.g. <code>(A ^ B) ^ B == A</code>). This is used in simple encryption algorithms and variable swapping.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="bitwise">Mark Bitwise Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHIFT OPERATORS -->
+      <section id="shift" class="content-section">
+        <div class="section-card header-card">
+          <h2>↔️ Shift Operators</h2>
+          <p class="section-subtitle">Slide binary digits left or right, scaling numbers exponentially.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>Shift operators are used to move the bit patterns of a binary representation left or right by a specified number of positions.</p>
+
+            <div class="analogy-box">
+              <h4>🪑 Real-Life Analogy</h4>
+              <p><strong>Moving seats:</strong> Shifting everyone in a row of seats to the left (Left Shift). The person at the far left falls off the end, and a new person sits on the right. In binary, empty slots are filled with zeros.</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>int left = 4 &lt;&lt; 2;   // Left shift (4 * 2^2 = 16)</code>
+              <code>int right = 16 &gt;&gt; 2; // Right shift (16 / 2^2 = 4)</code>
+            </div>
+
+            <h3>Operator List</h3>
+            <div class="operator-symbol-grid">
+              <div class="symbol-card"><span>&lt;&lt;</span><small>Signed Left Shift</small></div>
+              <div class="symbol-card"><span>&gt;&gt;</span><small>Signed Right Shift</small></div>
+              <div class="symbol-card"><span>&gt;&gt;&gt;</span><small>Unsigned Right Shift</small></div>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Bit Shift Animation Sandbox</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="shiftA">Decimal Number</label>
+                    <input type="number" id="shiftA" value="16" min="-128" max="127">
+                  </div>
+                  <div class="input-group">
+                    <label for="shiftVal">Shift Count</label>
+                    <input type="number" id="shiftVal" value="2" min="0" max="7">
+                  </div>
+                </div>
+
+                <div class="button-group-wrap">
+                  <button class="btn-op active" data-shift-op="<<" onclick="runShift('<<')">Left Shift (&lt;&lt;)</button>
+                  <button class="btn-op" data-shift-op=">>" onclick="runShift('>>')">Right Shift (&gt;&gt;)</button>
+                  <button class="btn-op" data-shift-op=">>>" onclick="runShift('>>>')">Unsigned Right Shift (&gt;&gt;&gt;)</button>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="shift-grid-container" id="shiftVisualGrid">
+                    <!-- Shift bits dynamic display -->
+                  </div>
+                  <div class="step-working-panel" id="shiftSteps">
+                    <strong>Result:</strong> 16 &lt;&lt; 2 = 64 (Bitwise left-shifted by 2. Corresponds to 16 * 2^2)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> a = <span class="java-number" id="codeShiftA">16</span>;
+System.out.println(a <span class="java-operator" id="codeShiftOp">&lt;&lt;</span> <span class="java-number" id="codeShiftVal">2</span>);</code></pre>
+                <button class="btn-run" onclick="simulateCode('shift')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleShift">
+                <span class="console-prompt">$ java ShiftDemo</span>
+                <span class="console-output">64</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Right Shift (&gt;&gt;) vs Unsigned Right Shift (&gt;&gt;&gt;)</div>
+            <p><strong>Signed Shift (<code>&gt;&gt;</code>):</strong> Shifts bits right but keeps the leftmost sign bit intact. If the number is negative, vacant spaces are filled with <code>1</code>. If positive, they are filled with <code>0</code>.</p>
+            <p class="mt-1"><strong>Unsigned Shift (<code>&gt;&gt;&gt;</code>):</strong> Shifts bits right and ALWAYS pads empty slots on the left with <code>0</code>, regardless of the sign of the original number. This shifts negative numbers into huge positive numbers.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: Why is shifting faster than multiplication or division?</button>
+                <div class="accordion-content">
+                  <p>In CPU architectures, moving bits to the left/right is a fundamental hardware-level operation that takes only 1 clock cycle. Multiplying or dividing requires complex algorithmic arithmetic blocks in the ALU. Shifting by 1 (<code>X << 1</code>) is equivalent to multiplying by 2, and compiles to optimized low-level instructions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="shift">Mark Shift Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TERNARY OPERATOR -->
+      <section id="ternary" class="content-section">
+        <div class="section-card header-card">
+          <h2>❓ Ternary Operator</h2>
+          <p class="section-subtitle">The clean, inline shorthand representation of an if-else block.</p>
+        </div>
+
+        <div class="card grid-layout">
+          <div class="section-details">
+            <h3>Definition &amp; Purpose</h3>
+            <p>The ternary operator is the only operator in Java that takes three operands. It is widely used to assign a value to a variable based on a boolean condition evaluation.</p>
+
+            <div class="analogy-box">
+              <h4>🛒 Real-Life Analogy</h4>
+              <p><strong>Eligible Voter Check:</strong> If a person's age is 18 or above, they are "Eligible" to vote; otherwise, they are "Not Eligible".</p>
+            </div>
+
+            <h3>Syntax Reference</h3>
+            <div class="syntax-block">
+              <code>condition ? valueIfTrue : valueIfFalse;</code>
+            </div>
+
+            <div class="formula-box">
+              <span class="operand">Expression (boolean)</span>
+              <span class="operator-symbol">?</span>
+              <span class="operand">Result 1</span>
+              <span class="operator-symbol">:</span>
+              <span class="operand">Result 2</span>
+            </div>
+          </div>
+
+          <div class="section-simulator">
+            <div class="simulator-card">
+              <div class="sim-header">
+                <span class="sim-dot red"></span>
+                <span class="sim-dot yellow"></span>
+                <span class="sim-dot green"></span>
+                <span class="sim-title">Decision Tree Simulator</span>
+              </div>
+              <div class="sim-body">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="ternaryAge">Enter Age</label>
+                    <input type="number" id="ternaryAge" value="20" min="0">
+                  </div>
+                </div>
+
+                <div class="sim-visual-board">
+                  <div class="ternary-diagram">
+                    <div class="ternary-node start" id="nodeAge">Age: 20</div>
+                    <div class="ternary-branches">
+                      <div class="ternary-branch-line left-branch">
+                        <span class="branch-label">Is Age &gt;= 18?</span>
+                        <div class="ternary-node end active-green" id="nodeTrue">"Eligible" (True)</div>
+                      </div>
+                      <div class="ternary-branch-line right-branch">
+                        <span class="branch-label">Is Age &lt; 18?</span>
+                        <div class="ternary-node end" id="nodeFalse">"Not Eligible" (False)</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step-working-panel" id="ternarySteps">
+                    <strong>Ternary Statement:</strong><br>
+                    <span>(20 &gt;= 18) ? "Eligible" : "Not Eligible" ➡️ Result is "Eligible"</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java Snippet & Console -->
+            <div class="code-console-wrapper">
+              <div class="code-header-bar">Java Snippet &amp; Live Terminal Output</div>
+              <div class="code-panel">
+                <pre><code><span class="java-keyword">int</span> age = <span class="java-number" id="codeTernaryAge">20</span>;
+String status = (age &gt;= <span class="java-number">18</span>) ? <span class="java-string">"Eligible"</span> : <span class="java-string">"Not Eligible"</span>;
+System.out.println(status);</code></pre>
+                <button class="btn-run" onclick="simulateCode('ternary')">▶ Run Code</button>
+              </div>
+              <div class="console-panel" id="consoleTernary">
+                <span class="console-prompt">$ java TernaryDemo</span>
+                <span class="console-output">Eligible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card glass border-warning">
+            <div class="warning-title">⚠️ Nested Ternary Readability Pitfall</div>
+            <p>Although it is possible to nest multiple ternary operators (e.g. <code>a ? b : c ? d : e</code>), this is highly discouraged in production environments. It makes the code very hard to read, debug, and maintain. Always use standard <code>if-else</code> structures or <code>switch</code> blocks for multi-branch logic.</p>
+          </div>
+          <div class="card glass">
+            <h3>💡 Interview Questions</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Q: Do the two result expressions in a ternary operator have to return the same data type?</button>
+                <div class="accordion-content">
+                  <p>In Java, the ternary operator is type-checked by the compiler at compile-time. The two branches must return types that are compatible. The compiler will apply conversion/widening rules (e.g., if one returns an <code>int</code> and the other a <code>double</code>, the overall expression type will be promoted to <code>double</code>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="ternary">Mark Ternary Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRECEDENCE & EXPRESSION SIMULATOR -->
+      <section id="precedence" class="content-section">
+        <div class="section-card header-card">
+          <h2>📐 Operator Precedence &amp; Expression Simulator</h2>
+          <p class="section-subtitle">Understand the math order of evaluation rules in complex Java expressions.</p>
+        </div>
+
+        <!-- Precedence Table -->
+        <div class="card glass">
+          <h3>Java Operator Precedence Hierarchy</h3>
+          <p class="mb-1">When multiple operators are used inside a single expression, the compiler evaluates them according to their precedence hierarchy. Operators with higher precedence are evaluated first.</p>
+          
+          <div class="table-wrapper">
+            <table class="precedence-table">
+              <thead>
+                <tr>
+                  <th>Rank / Priority</th>
+                  <th>Operators</th>
+                  <th>Description</th>
+                  <th>Associativity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 (Highest)</td>
+                  <td><code>()</code>, <code>[]</code>, <code>.</code></td>
+                  <td>Parentheses, Array access, Member access</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><code>++</code>, <code>--</code>, <code>+</code>, <code>-</code>, <code>!</code>, <code>~</code></td>
+                  <td>Unary operators (Increment, Sign, Logical/Bitwise NOT)</td>
+                  <td>Right to Left</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><code>*</code>, <code>/</code>, <code>%</code></td>
+                  <td>Multiplicative operators</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><code>+</code>, <code>-</code></td>
+                  <td>Additive operators</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code></td>
+                  <td>Bitwise Shift operators</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+                  <td>Relational operators (Inequalities)</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td><code>==</code>, <code>!=</code></td>
+                  <td>Relational equality comparison</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td><code>&amp;</code></td>
+                  <td>Bitwise AND</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td><code>^</code></td>
+                  <td>Bitwise XOR</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td><code>|</code></td>
+                  <td>Bitwise OR</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td><code>&amp;&amp;</code></td>
+                  <td>Logical AND</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>12</td>
+                  <td><code>||</code></td>
+                  <td>Logical OR</td>
+                  <td>Left to Right</td>
+                </tr>
+                <tr>
+                  <td>13</td>
+                  <td><code>? :</code></td>
+                  <td>Ternary (Conditional)</td>
+                  <td>Right to Left</td>
+                </tr>
+                <tr>
+                  <td>14 (Lowest)</td>
+                  <td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, etc.</td>
+                  <td>Assignment operators</td>
+                  <td>Right to Left</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dynamic Expression Evaluator Sandbox -->
+        <div class="card glass">
+          <h3>⚡ Interactive Expression Evaluation Simulator</h3>
+          <p class="mb-1">Type in a numeric mathematical expression below. The simulator will compile, parse, and visually evaluate it step-by-step, highlighting the precedence rules.</p>
+          
+          <div class="expression-evalulator-panel">
+            <div class="expression-input-box">
+              <input type="text" id="exprInput" value="10 + 5 * 2 - 4 / 2" placeholder="e.g. 10 + 5 * 2">
+              <button class="btn btn-primary" onclick="simulateExpression()">Evaluate Expression</button>
+            </div>
+            
+            <div class="expression-result-display">
+              <div class="final-expr-result" id="exprResultDisplay">
+                Result: <span class="val-highlight">18</span>
+              </div>
+              <div class="evaluation-animation-tree" id="exprStepsContainer">
+                <!-- Evaluation steps rendered by parser -->
+                <div class="step-card">
+                  <span class="step-num">Step 1:</span> Evaluate Multiplication first due to priority over Addition/Subtraction.
+                  <div class="step-math">10 + <span class="math-hl">5 * 2</span> - 4 / 2 ➡️ 10 + <span class="math-hl">10</span> - 4 / 2</div>
+                </div>
+                <div class="step-card">
+                  <span class="step-num">Step 2:</span> Evaluate Division.
+                  <div class="step-math">10 + 10 - <span class="math-hl">4 / 2</span> ➡️ 10 + 10 - <span class="math-hl">2</span></div>
+                </div>
+                <div class="step-card">
+                  <span class="step-num">Step 3:</span> Evaluate Addition (Left-to-Right Associativity).
+                  <div class="step-math"><span class="math-hl">10 + 10</span> - 2 ➡️ <span class="math-hl">20</span> - 2</div>
+                </div>
+                <div class="step-card">
+                  <span class="step-num">Step 4:</span> Evaluate Subtraction.
+                  <div class="step-math"><span class="math-hl">20 - 2</span> ➡️ <span class="math-hl">18</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="precedence">Mark Precedence Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISONS SECTION -->
+      <section id="comparisons" class="content-section">
+        <div class="section-card header-card">
+          <h2>📊 Operator Comparisons &amp; Key Differences</h2>
+          <p class="section-subtitle">Deep dive into key concepts that confuse student developers during tests.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <!-- Comparison Card 1 -->
+          <div class="card glass comp-card">
+            <h3>Arithmetic (+) vs. Assignment (+=)</h3>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Arithmetic <code>+</code></th>
+                  <th>Assignment <code>+=</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Operation</td>
+                  <td>Creates a new value without modifying source.</td>
+                  <td>Modifies the value of the variable itself.</td>
+                </tr>
+                <tr>
+                  <td>Syntax</td>
+                  <td><code>x + 5</code></td>
+                  <td><code>x += 5</code> (modifies <code>x</code>)</td>
+                </tr>
+                <tr>
+                  <td>Casting</td>
+                  <td>Requires manual cast on mixed types.</td>
+                  <td>Performs implicit casting automatically.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Comparison Card 2 -->
+          <div class="card glass comp-card">
+            <h3>Logical (&&) vs. Bitwise (&)</h3>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Logical <code>&&</code></th>
+                  <th>Bitwise <code>&amp;</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Operand Type</td>
+                  <td>Works ONLY on boolean values.</td>
+                  <td>Works on integral types &amp; booleans.</td>
+                </tr>
+                <tr>
+                  <td>Short-Circuit</td>
+                  <td>Yes (skips right side if left is false).</td>
+                  <td>No (always evaluates both sides).</td>
+                </tr>
+                <tr>
+                  <td>Usage</td>
+                  <td>Control flow, logic gates.</td>
+                  <td>Hardware, mask configurations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Comparison Card 3 -->
+          <div class="card glass comp-card">
+            <h3>Equality Reference (==) vs. Value (equals())</h3>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>Operator <code>==</code></th>
+                  <th>Method <code>equals()</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primitives</td>
+                  <td>Compares binary values (works fine).</td>
+                  <td>Cannot be used on primitive types.</td>
+                </tr>
+                <tr>
+                  <td>Objects</td>
+                  <td>Compares memory reference address.</td>
+                  <td>Compares logical content (e.g. characters).</td>
+                </tr>
+                <tr>
+                  <td>Override</td>
+                  <td>Cannot override operators in Java.</td>
+                  <td>Can override in custom classes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Comparison Card 4 -->
+          <div class="card glass comp-card">
+            <h3>Short-Circuit (||) vs. Logical OR (|)</h3>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Short-Circuit <code>||</code></th>
+                  <th>Logical <code>|</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Evaluation</td>
+                  <td>Skips right side if left side is true.</td>
+                  <td>Always checks both sides of statement.</td>
+                </tr>
+                <tr>
+                  <td>Performance</td>
+                  <td>Faster in complex code branches.</td>
+                  <td>Slower due to unnecessary calls.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="comparisons">Mark Comparisons Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE SECTION -->
+      <section id="practice" class="content-section">
+        <div class="section-card header-card">
+          <h2>📝 Mini Practice Section</h2>
+          <p class="section-subtitle">Predict Java compiler outcomes to test your practical coding expertise.</p>
+        </div>
+
+        <div class="practice-container">
+          <!-- Question 1 -->
+          <div class="card glass practice-card" data-q="1">
+            <div class="practice-header">Practice Question #1</div>
+            <div class="practice-code">
+              <pre><code><span class="java-keyword">int</span> x = <span class="java-number">5</span>;
+System.out.println(++x);</code></pre>
+            </div>
+            <div class="practice-options">
+              <button class="btn-option" onclick="checkPracticeAns(1, '5')">A) 5</button>
+              <button class="btn-option" onclick="checkPracticeAns(1, '6')">B) 6</button>
+              <button class="btn-option" onclick="checkPracticeAns(1, '7')">C) 7</button>
+              <button class="btn-option" onclick="checkPracticeAns(1, 'Error')">D) Compile Error</button>
+            </div>
+            <div class="practice-feedback hidden"></div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="card glass practice-card" data-q="2">
+            <div class="practice-header">Practice Question #2</div>
+            <div class="practice-code">
+              <pre><code><span class="java-keyword">int</span> a = <span class="java-number">10</span>;
+<span class="java-keyword">int</span> b = <span class="java-number">3</span>;
+System.out.println(a / b);</code></pre>
+            </div>
+            <div class="practice-options">
+              <button class="btn-option" onclick="checkPracticeAns(2, '3')">A) 3</button>
+              <button class="btn-option" onclick="checkPracticeAns(2, '3.333')">B) 3.333</button>
+              <button class="btn-option" onclick="checkPracticeAns(2, '4')">C) 4</button>
+              <button class="btn-option" onclick="checkPracticeAns(2, 'Exception')">D) ArithmeticException</button>
+            </div>
+            <div class="practice-feedback hidden"></div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="card glass practice-card" data-q="3">
+            <div class="practice-header">Practice Question #3</div>
+            <div class="practice-code">
+              <pre><code><span class="java-keyword">boolean</span> t = <span class="java-keyword">true</span>;
+<span class="java-keyword">boolean</span> f = <span class="java-keyword">false</span>;
+System.out.println(f &amp;&amp; (t = <span class="java-keyword">false</span>));
+System.out.println(t);</code></pre>
+            </div>
+            <div class="practice-options">
+              <button class="btn-option" onclick="checkPracticeAns(3, 'true')">A) false, then true</button>
+              <button class="btn-option" onclick="checkPracticeAns(3, 'false')">B) false, then false</button>
+              <button class="btn-option" onclick="checkPracticeAns(3, 'error')">C) Compilation Error</button>
+            </div>
+            <div class="practice-feedback hidden"></div>
+          </div>
+        </div>
+
+        <div class="card glass progress-check-panel">
+          <div class="flex-between">
+            <div>
+              <h4>Completed this section?</h4>
+              <p>Mark as completed to track your overall course progress.</p>
+            </div>
+            <button class="btn btn-primary section-complete-btn" data-target="practice">Mark Practice Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ SECTION -->
+      <section id="quiz" class="content-section">
+        <div class="section-card header-card">
+          <h2>🏆 Java Operators Assessment Quiz</h2>
+          <p class="section-subtitle">Test your knowledge with 15 multiple-choice questions to earn a completion certificate.</p>
+        </div>
+
+        <!-- Quiz Panel -->
+        <div class="card glass quiz-main-card" id="quizContainer">
+          <div class="quiz-start-screen" id="quizStartScreen">
+            <h3>Ready to test your limits?</h3>
+            <p>This comprehensive quiz contains 15 detailed questions based on Java Operators including Precedence, Shift Math, Unary variables, and Short-Circuit logic.</p>
+            <div class="quiz-info-grid">
+              <div class="info-item">📋 <strong>15 Questions</strong></div>
+              <div class="info-item">🎯 <strong>Passing Score: 80% (12 correct answers)</strong></div>
+              <div class="info-item">🎖️ <strong>Rewards: Course Completion Certificate</strong></div>
+            </div>
+            <button class="btn btn-primary btn-glow" onclick="startQuiz()">Start Quiz Now</button>
+          </div>
+
+          <div class="quiz-play-screen hidden" id="quizPlayScreen">
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+            </div>
+            <div class="quiz-question-header">
+              <span id="quizQIndex">Question 1 of 15</span>
+              <span id="quizScoreTracker">Score: 0</span>
+            </div>
+            <div class="quiz-question-box" id="quizQuestionText">
+              Sample Question Text
+            </div>
+            <div class="quiz-options-list" id="quizOptionsList">
+              <!-- Rendered via script -->
+            </div>
+            <div class="quiz-footer">
+              <button class="btn btn-secondary" id="quizPrevBtn" onclick="prevQuizQuestion()" disabled>Previous</button>
+              <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuizQuestion()">Next</button>
+            </div>
+          </div>
+
+          <div class="quiz-end-screen hidden" id="quizEndScreen">
+            <h3>Quiz Finished!</h3>
+            <div class="quiz-score-circle">
+              <span id="quizFinalScorePercent">80%</span>
+              <small>Your Score</small>
+            </div>
+            <p id="quizFinalMessage">Congratulations! You passed the test!</p>
+            <div class="quiz-summary-stats">
+              <div>Total Correct: <span id="quizTotalCorrect">0</span>/15</div>
+              <div>Result: <span id="quizPassFailLabel" class="text-success">PASS</span></div>
+            </div>
+
+            <!-- Certificate Section (Generated inline CSS styling) -->
+            <div class="certificate-box hidden" id="certificateBox">
+              <div class="certificate-frame">
+                <div class="cert-header">
+                  <div class="cert-logo">Java Operators   Dr.R.Kanniga Devi</div>
+                  <h2>CERTIFICATE OF COMPLETION</h2>
+                </div>
+                <div class="cert-body">
+                  <p>This is to certify that you have successfully completed the course module on</p>
+                  <h3>Java Operators &amp; Evaluation Expressions</h3>
+                  <p>demonstrating mastery over Operators, Logic flow, Bitwise states, and Operator Precedence.</p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-signature">
+                    <span class="sig-line"></span>
+                    <span class="sig-title">Virtual Lab Instructor</span>
+                  </div>
+                  <div class="cert-date">
+                    <span class="date-val" id="certDateVal">2026-07-03</span>
+                    <span class="date-title">Date Granted</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-secondary" onclick="window.print()">Print Certificate</button>
+            </div>
+
+            <button class="btn btn-primary mt-1" onclick="restartQuiz()">Retake Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACK TO TOP BUTTON -->
+      <button id="backToTop" class="back-to-top-btn" title="Go to top">↑</button>
+
+      <!-- TOAST NOTIFICATION CONTAINER -->
+      <div id="toastContainer" class="toast-container"></div>
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+        <p>&copy; 2026 JavaOps Virtual Lab. Designed with premium aesthetics for learners worldwide.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- LOAD SCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
